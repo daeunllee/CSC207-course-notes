@@ -1,4 +1,3 @@
-import java.util.Collections;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
@@ -33,21 +32,20 @@ public class Week implements Iterable<String> {
     return days[i];
   }
 
-  public class weekIterator implements Iterator<String>
-  {
+  /** Iterates over the days of the week in order, starting with Sunday. */
+  private class WeekIterator implements Iterator<String> {
     private int currentPos = 0;
 
     @Override
-    public boolean hasNext()
-    {
-       return currentPos < days.length;
+    public boolean hasNext() {
+      return currentPos < days.length;
     }
 
     @Override
-    public String next()
-    {
-      if (!hasNext())
-          throw new NoSuchElementException();
+    public String next() {
+      if (!hasNext()) {
+        throw new NoSuchElementException();
+      }
       String nextDay = days[currentPos];
       currentPos++;
       return nextDay;
@@ -56,7 +54,7 @@ public class Week implements Iterable<String> {
 
   @Override
   public Iterator<String> iterator() {
-    return new weekIterator();
+    return new WeekIterator();
   }
 
   /** Prints each day of the week, one per line. */

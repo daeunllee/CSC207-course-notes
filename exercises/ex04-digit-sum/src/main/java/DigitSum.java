@@ -21,18 +21,12 @@ public class DigitSum {
      * @return the sum of its decimal digits
      */
     public static int digitSum(int n) {
-        String str = String.valueOf(n);
         int sum = 0;
-        int i = 0;
-        while (i < str.length()) {
-            if (str.charAt(i) == '-')
-            {
-                i++;
-                continue;
-            }
-            int temp = Integer.parseInt(String.valueOf(str.charAt(i)));
-            sum += temp;
-            i++;
+        while (n != 0) {
+            // n % 10 is the last digit (negative when n is negative, hence abs);
+            // n / 10 drops that digit.
+            sum += Math.abs(n % 10);
+            n /= 10;
         }
         return sum;
     }
